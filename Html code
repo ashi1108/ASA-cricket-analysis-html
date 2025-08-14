@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASA Cricket Analysis - Advanced Cricket Analytics Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #1e3a8a 0%, #0284c7 50%, #0ea5e9 100%);
+        }
+        .player-card {
+            transition: all 0.3s ease;
+        }
+        .player-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        .stats-chart {
+            height: 300px;
+        }
+        .nav-item {
+            position: relative;
+        }
+        .nav-item::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: white;
+            transition: width 0.3s;
+        }
+        .nav-item:hover::after {
+            width: 100%;
+        }
+        .live-pulse {
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.6; }
+            100% { opacity: 1; }
+        }
+    </style>
+</head>
+<body class="font-sans bg-gray-50">
+    <!-- Header/Navigation -->
+    <header class="gradient-bg text-white shadow-lg">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-2">
+                    <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center">
+                        <i class="fas fa-cricket text-blue-800 text-xl"></i>
+                    </div>
+                    <h1 class="text-2xl font-bold">ASA Cricket Analysis</h1>
+                </div>
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#home" class="nav-item">Home</a>
+                    <a href="#analysis" class="nav-item">Player Analysis</a>
+                    <a href="#compare" class="nav-item">Comparison</a>
+                    <a href="#auction" class="nav-item">E-Auction</a>
+                    <a href="#coaching" class="nav-item">Coaching</a>
+                    <a href="#tournaments" class="nav-item">Tournaments</a>
+                    <a href="#live" class="nav-item">Live</a>
+                </nav>
+                <button class="md:hidden text-white">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+                <div class="hidden md:flex space-x-4">
+                    <button class="bg-white text-blue-800 px-4 py-2 rounded-full font-medium">Login</button>
+                    <button class="bg-yellow-400 text-blue-800 px-4 py-2 rounded-full font-medium">Sign Up</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="gradient-bg text-white py-20">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0">
+                    <h1 class="text-4xl md:text-5xl font-bold mb-6">Advanced Cricket <span class="text-yellow-300">Analytics</span> Platform</h1>
+                    <p class="text-xl mb-8">Real-time player statistics, detailed performance analysis, and cutting-edge tools for players, coaches, and fans.</p>
+                    <div class="flex space-x-4">
+                        <button class="bg-yellow-400 text-blue-800 px-6 py-3 rounded-full font-bold hover:bg-yellow-300 transition">Get Started</button>
+                        <button class="border-2 border-white text-white px-6 py-3 rounded-full font-bold hover:bg-white hover:text-blue-800 transition">Watch Demo <i class="fas fa-play ml-2"></i></button>
+                    </div>
+                </div>
+                <div class="md:w-1/2">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/2889ce48-732b-49fd-90a5-96d30482f88d.png" alt="Cricket analytics dashboard showing batting and bowling statistics with graphs and player images" class="rounded-lg shadow-2xl" />
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Real-time Player Analysis -->
+    <section id="analysis" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold mb-4">Real-Time <span class="text-blue-600">Player Analysis</span></h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">In-depth performance metrics and predictive analytics for players across all formats.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Player Card 1 -->
+                <div class="player-card bg-gray-50 rounded-xl p-6 shadow-lg">
+                    <div class="flex justify-between mb-4">
+                        <div>
+                            <h3 class="font-bold text-lg">Virat Kohli</h3>
+                            <p class="text-gray-600">India | Batsman</p>
+                        </div>
+                        <div class="w-16 h-16 bg-gray-200 rounded-full flex items-center justify-center">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/5a86d4f8-afdf-4002-be5a-f816f60a32fb.png" alt="Profile of Virat Kohli" class="rounded-full w-full h-full object-cover" />
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <div class="flex justify-between text-sm mb-1">
+                            <span>Batting Average</span>
+                            <span class="font-bold">59.07</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2.5">
+                            <div class="bg-blue-600 h-2.5 rounded-full" style="width: 90%"></div>
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <div class="flex justify-between text-sm mb-1">
+                            <span>Strike Rate</span>
+                            <span class="font-bold">92.84</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2.5">
+                            <div class="bg-green-500 h-2.5 rounded-full" style="width: 80%"></div>
+                        </div>
+                    </div>
+                    <div class="mb-6">
+                        <div class="flex justify-between text-sm mb-1">
+                            <span>Consistency</span>
+                            <span class="font-bold">93%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2.5">
+                            <div class="bg-purple-500 h-2.5 rounded-full" style="width: 93%"></div>
+                        </div>
+                    </div>
+                    <button class="w-full bg-blue-600 text-white py-2 rounded-lg font-medium hover:bg-blue-700 transition">View Full Profile</button>
+                </div>
+
+                <!-- Player Card 2 -->
+                <div class="player-card bg-gray-50 rounded-xl p-6 shadow-lg">
+                    <div class="flex justify-between mb-4">
+                        <div>
+                            <h3 class="font-bold text-lg">Jasprit Bumrah</h3>
+                            <p class="text-gray-600">India | Bowler</p>
+                        </div>
+                        <div class="w-16 h-16 bg-gray-200 rounded-full flex items-center justify-center">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/aff53302-0291-4ccc-95cb-fb308fa1b899.png" alt="Profile of Jasprit Bumrah" class="rounded-full w-full h-full object-cover" />
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <div class="flex justify-between text-sm mb-1">
+                            <span>Bowling Average</span>
+                            <span class="font-bold">21.33</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2.5">
+                            <div class="bg-blue-600 h-2.5 rounded-full" style="width: 88%"></div>
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <div class="flex justify-between text-sm mb-1">
+                            <span>Economy Rate</span>
+                            <span class="font-bold">4.65</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2.5">
+                            <div class="bg-green-500 h-2.5 rounded-full" style="width: 75%"></div>
+                        </div>
+                    </div>
+                    <div class="mb-6">
+                        <div class="flex justify-between text-sm mb-1">
+                            <span>Yorker Accuracy</span>
+                            <span class="font-bold">89%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2.5">
+                            <div class="bg-purple-500 h-2.5 rounded-full" style="width: 89%"></div>
+                        </div>
+                    </div>
+                    <button class="w-full bg-blue-600 text-white py-2 rounded-lg font-medium hover:bg-blue-700 transition">View Full Profile</button>
+                </div>
+
+                <!-- Player Card 3 -->
+                <div class="player-card bg-gray-50 rounded-xl p-6 shadow-lg">
+                    <div class="flex justify-between mb-4">
+                        <div>
+                            <h3 class="font-bold text-lg">Ben Stokes</h3>
+                            <p class="text-gray-600">England | All-rounder</p>
+                        </div>
+                        <div class="w-16 h-16 bg-gray-200 rounded-full flex items-center justify-center">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/6a7dd7e0-7331-42ad-9f8b-24a22b537978.png" alt="Profile of Ben Stokes" class="rounded-full w-full h-full object-cover" />
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <div class="flex justify-between text-sm mb-1">
+                            <span>Batting Average</span>
+                            <span class="font-bold">36.12</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2.5">
+                            <div class="bg-blue-600 h-2.5 rounded-full" style="width: 72%"></div>
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <div class="flex justify-between text-sm mb-1">
+                            <span>Bowling Average</span>
+                            <span class="font-bold">32.07</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2.5">
+                            <div class="bg-green-500 h-2.5 rounded-full" style="width: 70%"></div>
+                        </div>
+                    </div>
+                    <div class="mb-6">
+                        <div class="flex justify-between text-sm mb-1">
+                            <span>Match Impact</span>
+                            <span class="font-bold">94%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2.5">
+                            <div class="bg-purple-500 h-2.5 rounded-full" style="width: 94%"></div>
+                        </div>
+                    </div>
+                    <button class="w-full bg-blue-600 text-white py-2 rounded-lg font-medium hover:bg-blue-700 transition">View Full Profile</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Player Comparison Tool -->
+    <section id="compare" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold mb-4">Player <span class="text-blue-600">Comparison</span></h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Head-to-head analysis of any two players with detailed statistical breakdowns.</p>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-lg p-8 max-w-6xl mx-auto">
+                <div class="flex flex-col md:flex-row space-y-8 md:space-y-0 md:space-x-8">
+                    <!-- Player 1 Selection -->
+                    <div class="md:w-1/2">
+                        <div class="mb-6">
+                            <label for="player1" class="block text-sm font-medium text-gray-700 mb-2">Select First Player</label>
+                            <select id="player1" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500">
+                                <option value="">-- Select Player --</option>
+                                <option value="kohli">Virat Kohli</option>
+                                <option value="root">Joe Root</option>
+                                <option value="smith">Steve Smith</option>
+                                <option value="williamson">Kane Williamson</option>
+                                <option value="babar">Babar Azam</option>
+                            </select>
+                        </div>
+                        <div id="player1-stats" class="hidden">
+                            <div class="flex justify-between items-center mb-6">
+                                <div>
+                                    <h3 class="font-bold text-lg" id="player1-name">Player Name</h3>
+                                    <p class="text-gray-600" id="player1-info">Country | Role</p>
+                                </div>
+                                <div class="w-16 h-16 bg-gray-200 rounded-full">
+                                    <img id="player1-img" src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/0f671800-0695-4d3d-99a9-3e1dd3a160a6.png" alt
